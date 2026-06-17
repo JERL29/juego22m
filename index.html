@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aventura Salvaje - Colombia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="ecosystem-1">
+    <!-- Pantalla de inicio -->
+    <div id="start-screen" class="screen active">
+        <div class="start-content">
+            <h1>Aventura Salvaje</h1>
+            <p>Explora la fauna y flora de Colombia.<br>Usa las flechas para moverte y Espacio para saltar.<br>¡Recoge fresas, esquiva los obstáculos y evoluciona!</p>
+            <button id="start-btn">Comenzar a Jugar</button>
+        </div>
+    </div>
+
+    <!-- Pantalla Final -->
+    <div id="end-screen" class="screen">
+        <div class="start-content final-content">
+            <h1 id="final-phrase">Eres la mejor en todo y la mas increble, siempre seras ganadora en todo y Feliz Mes mi vida</h1>
+            <p>Felices 22 Meses ❤️</p>
+        </div>
+    </div>
+
+    <!-- Contenedor Principal del Juego -->
+    <div id="game-container" class="screen">
+        <div class="sky">
+            <div class="clouds"></div>
+            <div class="clouds slow"></div>
+        </div>
+        <div class="mountains mountains-bg"></div>
+        <div class="mountains mountains-fg"></div>
+        <div class="fog"></div>
+        
+        <div class="ground" id="ground-element"></div>
+        <div class="sea-waves" id="sea-waves"></div>
+        
+        <!-- Capa de nado bajo el agua (solo activa en Ecosistema 4) -->
+        <div id="underwater-overlay"></div>
+
+        <!-- El Jugador -->
+        <div id="player">
+            <!-- 1. Oso de Anteojos (Páramo) -->
+            <div id="bear" class="character active">
+                <div class="bear-body">
+                    <div class="torso"></div>
+                    <div class="head">
+                        <div class="ear left"></div>
+                        <div class="ear right"></div>
+                        <div class="face">
+                            <div class="spectacles"></div>
+                            <div class="eye left"></div>
+                            <div class="eye right"></div>
+                            <div class="snout">
+                                <div class="nose"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="leg back-leg left-leg"></div>
+                    <div class="leg back-leg right-leg"></div>
+                    <div class="leg front-leg left-leg"></div>
+                    <div class="leg front-leg right-leg"></div>
+                </div>
+            </div>
+
+            <!-- 2. Chigüiro (Llanos) -->
+            <div id="chiguiro" class="character hidden">
+                <div class="chiguiro-body">
+                    <div class="ch-torso"></div>
+                    <div class="ch-head">
+                        <div class="ch-ear left"></div>
+                        <div class="ch-ear right"></div>
+                        <div class="ch-eye left"></div>
+                        <div class="ch-eye right"></div>
+                        <div class="ch-snout">
+                            <div class="ch-nose"></div>
+                        </div>
+                    </div>
+                    <div class="ch-leg back-leg left-leg"></div>
+                    <div class="ch-leg back-leg right-leg"></div>
+                    <div class="ch-leg front-leg left-leg"></div>
+                    <div class="ch-leg front-leg right-leg"></div>
+                </div>
+            </div>
+
+            <!-- 3. Copetón (Sabana) -->
+            <div id="copeton" class="character hidden">
+                <div class="copeton-body">
+                    <div class="co-tail"></div>
+                    <div class="co-leg back-leg"></div>
+                    <div class="co-leg front-leg"></div>
+                    <div class="co-torso"></div>
+                    <div class="co-wing"></div>
+                    <div class="co-head">
+                        <div class="co-crest"></div>
+                        <div class="co-collar"></div>
+                        <div class="co-eye"></div>
+                        <div class="co-beak"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Ballena Jorobada (Pacífico) -->
+            <div id="whale" class="character hidden">
+                <div class="whale-body">
+                    <div class="wh-tail-fin"></div>
+                    <div class="wh-torso">
+                        <div class="wh-stripes"></div>
+                    </div>
+                    <div class="wh-head">
+                        <div class="wh-eye"></div>
+                        <div class="wh-mouth"></div>
+                    </div>
+                    <div class="wh-flipper back"></div>
+                    <div class="wh-flipper front"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contenedor del mundo (se desplaza hacia la izquierda para simular movimiento) -->
+        <div id="world">
+            <!-- Elementos de entorno fijos (Flora y Fauna) generados por JS -->
+            <div id="decorations"></div>
+            <!-- Obstáculos del terreno -->
+            <div id="obstacles-container"></div>
+            <!-- Fresas coleccionables generadas por JS -->
+            <div id="strawberries-container"></div>
+        </div>
+
+        <!-- Interfaz de Juego UI -->
+        <div id="ui-layer">
+            <div class="top-bar">
+                <div id="character-select">
+                    <!-- Los botones se activan visualmente para saber qué eres, pero el cambio es automático -->
+                    <button id="btn-sel-bear" class="char-btn active">🐻</button>
+                    <button id="btn-sel-chiguiro" class="char-btn hidden">🦫</button>
+                    <button id="btn-sel-copeton" class="char-btn hidden">🐦</button>
+                    <button id="btn-sel-whale" class="char-btn hidden">🐋</button>
+                </div>
+                
+                <div id="strawberry-counter">
+                    <div class="ui-strawberry">
+                        <div class="sb-top"></div>
+                        <div class="sb-body"></div>
+                    </div>
+                    <span id="counter-text">0</span>
+                </div>
+            </div>
+            
+            <div id="mobile-controls">
+                <div class="d-pad">
+                    <button id="btn-left">◀</button>
+                    <button id="btn-right">▶</button>
+                </div>
+                <div class="action-pad">
+                    <button id="btn-jump">▲</button>
+                </div>
+            </div>
+            
+            <div id="notification-banner" class="hidden">
+                <p id="notification-text"></p>
+            </div>
+        </div>
+
+        <!-- Sistema de partículas -->
+        <div id="particles-container"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

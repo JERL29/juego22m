@@ -1,0 +1,263 @@
+:root {
+    /* Ecosistema 1: Páramo (Atardecer) */
+    --e1-sky: #ffcf9e; --e1-sky-top: #ff7e67; --e1-mountain-bg: #8c7170; --e1-mountain-fg: #4c5d55; --e1-ground: #3b4e42;
+    /* Ecosistema 2: Llanos (Dorado) */
+    --e2-sky: #ffeb99; --e2-sky-top: #f5a623; --e2-mountain-bg: #a68f58; --e2-mountain-fg: #8a7b45; --e2-ground: #708238;
+    /* Ecosistema 3: Bosque Sabana (Frío/Noche) */
+    --e3-sky: #99d6ff; --e3-sky-top: #2a5298; --e3-mountain-bg: #5869a6; --e3-mountain-fg: #455e8a; --e3-ground: #2e4a32;
+    /* Ecosistema 4: Pacífico (Mar) */
+    --e4-sky: #b3e5fc; --e4-sky-top: #0288d1; --e4-mountain-bg: #00838f; --e4-mountain-fg: #006064; --e4-ground: #0277bd;
+
+    /* Variables activas */
+    --bg-sky: var(--e1-sky); --bg-sky-top: var(--e1-sky-top); --mountain-bg: var(--e1-mountain-bg); --mountain-fg: var(--e1-mountain-fg); --ground-color: var(--e1-ground);
+    
+    /* Colores Personajes */
+    --bear-color: #1a1a1a; --spectacles-color: #e6ceb3;
+    --chiguiro-color: #9c6c42; --chiguiro-snout: #6b4728;
+    --copeton-body: #8a7a6e; --copeton-collar: #bd5130; --copeton-crest: #383838;
+    --whale-body: #2b3a42; --whale-belly: #e0e6ed;
+}
+
+body {
+    transition: --bg-sky 2s, --bg-sky-top 2s, --mountain-bg 2s, --mountain-fg 2s, --ground-color 2s;
+    font-family: 'Quicksand', sans-serif; overflow: hidden; background-color: #000; color: #4a3f35; touch-action: none; margin: 0; padding: 0;
+}
+
+body.ecosystem-1 { --bg-sky: var(--e1-sky); --bg-sky-top: var(--e1-sky-top); --mountain-bg: var(--e1-mountain-bg); --mountain-fg: var(--e1-mountain-fg); --ground-color: var(--e1-ground); }
+body.ecosystem-2 { --bg-sky: var(--e2-sky); --bg-sky-top: var(--e2-sky-top); --mountain-bg: var(--e2-mountain-bg); --mountain-fg: var(--e2-mountain-fg); --ground-color: var(--e2-ground); }
+body.ecosystem-3 { --bg-sky: var(--e3-sky); --bg-sky-top: var(--e3-sky-top); --mountain-bg: var(--e3-mountain-bg); --mountain-fg: var(--e3-mountain-fg); --ground-color: var(--e3-ground); }
+body.ecosystem-4 { --bg-sky: var(--e4-sky); --bg-sky-top: var(--e4-sky-top); --mountain-bg: var(--e4-mountain-bg); --mountain-fg: var(--e4-mountain-fg); --ground-color: var(--e4-ground); }
+
+.screen { position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; display: none; flex-direction: column; justify-content: center; align-items: center; z-index: 100; }
+.screen.active { display: flex; }
+#start-screen { background: linear-gradient(135deg, #2a9d8f, #e9c46a); color: white; text-align: center; z-index: 200; }
+#end-screen { background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(8px); text-align: center; z-index: 300; }
+
+.start-content { background: rgba(0,0,0,0.4); padding: 40px; border-radius: 20px; max-width: 80%; }
+.start-content h1 { font-size: 3rem; margin-bottom: 20px; color: #fff; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+.start-content p { font-size: 1.2rem; margin-bottom: 30px; line-height: 1.5; }
+#start-btn { padding: 15px 30px; font-size: 1.2rem; font-weight: bold; background: #e63946; color: white; border: none; border-radius: 50px; cursor: pointer; transition: transform 0.2s; }
+#start-btn:hover { transform: scale(1.1); }
+
+.final-content { background: transparent; }
+.final-content h1 { font-size: 3.5rem; color: #ffd166; text-shadow: 0 0 25px rgba(255, 209, 102, 0.9); margin-bottom: 30px; line-height: 1.3; }
+.final-content p { font-size: 2.5rem; color: #ff4d6d; text-shadow: 0 0 15px rgba(255, 77, 109, 0.8); }
+
+button { font-family: 'Quicksand', sans-serif; font-weight: 600; font-size: 1.1rem; padding: 12px 30px; border: none; border-radius: 30px; background: #fff; color: #ff7e67; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+button:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.3); background: #fff5eb; }
+
+/* --- ESCENARIO DEL JUEGO --- */
+#game-container { background: linear-gradient(to bottom, var(--bg-sky-top), var(--bg-sky)); transition: background 2s; }
+.sky { position: absolute; top: 0; width: 100%; height: 50%; overflow: hidden; }
+.clouds { position: absolute; width: 200%; height: 100%; background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 200"><path fill="%23ffffff" fill-opacity="0.3" d="M150 150 a 40 40 0 0 1 0 -80 a 60 60 0 0 1 110 -20 a 50 50 0 0 1 90 20 a 40 40 0 0 1 0 80 z"/></svg>') repeat-x; background-size: 500px auto; animation: drift 60s linear infinite; }
+.clouds.slow { top: -20px; background-size: 800px auto; opacity: 0.5; animation: drift 120s linear infinite; }
+@keyframes drift { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+.mountains { position: absolute; bottom: 20%; width: 100vw; height: 50vh; background-repeat: repeat-x; transition: background-color 2s; }
+.mountains-bg { background-color: var(--mountain-bg); mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500"><path d="M0 500 L150 250 L350 400 L600 100 L850 350 L1000 200 L1000 500 Z"/></svg>'); -webkit-mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500"><path d="M0 500 L150 250 L350 400 L600 100 L850 350 L1000 200 L1000 500 Z"/></svg>'); mask-size: 800px 100%; -webkit-mask-size: 800px 100%; mask-repeat: repeat-x; -webkit-mask-repeat: repeat-x; opacity: 0.8; }
+.mountains-fg { background-color: var(--mountain-fg); mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500"><path d="M0 500 L200 300 L400 450 L700 200 L900 400 L1000 300 L1000 500 Z"/></svg>'); -webkit-mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500"><path d="M0 500 L200 300 L400 450 L700 200 L900 400 L1000 300 L1000 500 Z"/></svg>'); mask-size: 1200px 100%; -webkit-mask-size: 1200px 100%; mask-repeat: repeat-x; -webkit-mask-repeat: repeat-x; bottom: 15%; }
+
+.fog { position: absolute; bottom: 10%; width: 100%; height: 40%; background: linear-gradient(to top, rgba(255,255,255,0.6), transparent); animation: fogPulse 8s ease-in-out infinite alternate; }
+@keyframes fogPulse { 0% { opacity: 0.4; } 100% { opacity: 0.7; } }
+
+.ground { position: absolute; bottom: 0; width: 100vw; height: 25%; background-color: var(--ground-color); box-shadow: 0 -10px 20px rgba(0,0,0,0.2); transition: background-color 2s; z-index: 1; }
+
+/* Olas y Fondo Marino (Ecosistema 4) */
+.sea-waves { position: absolute; bottom: 0; width: 100vw; height: 25%; opacity: 0; transition: opacity 2s; background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 50"><path fill="%23ffffff" fill-opacity="0.2" d="M0 25 Q25 15 50 25 T100 25 T150 25 T200 25 L200 50 L0 50 Z"/></svg>') repeat-x; background-size: 100px auto; animation: wave 3s linear infinite; z-index: 2; pointer-events: none; }
+body.ecosystem-4 .sea-waves { opacity: 1; }
+@keyframes wave { 0% { background-position-x: 0; } 100% { background-position-x: -100px; } }
+
+#underwater-overlay { position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; background: linear-gradient(to bottom, rgba(2,136,209,0.5), rgba(0,96,100,0.8)); opacity: 0; transition: opacity 2s; pointer-events: none; z-index: 50; }
+body.ecosystem-4 #underwater-overlay { opacity: 1; }
+
+#world { position: absolute; bottom: 0; left: 0; width: 35000px; height: 100%; transition: transform 0.05s linear; will-change: transform; z-index: 5;}
+
+/* --- EL JUGADOR --- */
+#player { position: absolute; bottom: 25%; left: 20vw; width: 120px; height: 80px; z-index: 10; transform-origin: bottom center; transition: filter 0.2s;}
+.character { position: absolute; width: 100%; height: 100%; display: none; transition: transform 0.2s; }
+.character.active { display: block; }
+.character.facing-left { transform: scaleX(-1); }
+
+/* Efecto de Daño/Golpe */
+#player.hit { filter: drop-shadow(0 0 10px red) sepia(1) hue-rotate(-50deg) saturate(5); animation: shake 0.3s infinite; }
+@keyframes shake { 0% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } 100% { transform: translateX(0); } }
+
+/* 1. OSO */
+.bear-body { position: relative; width: 100%; height: 100%; }
+.torso { position: absolute; width: 80px; height: 50px; background: var(--bear-color); border-radius: 40px 40px 30px 30px; bottom: 20px; left: 20px; }
+.head { position: absolute; width: 50px; height: 45px; background: var(--bear-color); border-radius: 50%; bottom: 35px; left: 60px; z-index: 2; }
+.ear { position: absolute; width: 16px; height: 16px; background: var(--bear-color); border-radius: 50%; top: -5px; } .ear.left { left: 5px; } .ear.right { right: 5px; }
+.face { position: relative; width: 100%; height: 100%; }
+.spectacles { position: absolute; width: 36px; height: 18px; top: 10px; left: 12px; background: var(--spectacles-color); border-radius: 20px; opacity: 0.9; clip-path: polygon(0 0, 100% 0, 100% 100%, 80% 100%, 80% 50%, 20% 50%, 20% 100%, 0 100%); }
+.eye { position: absolute; width: 6px; height: 6px; background: #000; border-radius: 50%; top: 15px; } .eye.left { left: 16px; } .eye.right { right: 16px; }
+.snout { position: absolute; width: 20px; height: 15px; background: var(--spectacles-color); border-radius: 10px; bottom: 8px; left: 18px; }
+.nose { position: absolute; width: 8px; height: 6px; background: #000; border-radius: 50%; top: 2px; left: 6px; }
+.leg { position: absolute; width: 14px; height: 25px; background: var(--bear-color); border-radius: 10px; bottom: 0; transform-origin: top center; }
+.front-leg { z-index: 3; } .back-leg { z-index: 1; filter: brightness(0.7); }
+.front-leg.left-leg { left: 30px; } .front-leg.right-leg { left: 70px; } .back-leg.left-leg { left: 45px; } .back-leg.right-leg { left: 85px; }
+
+/* 2. CHIGÜIRO */
+.chiguiro-body { position: relative; width: 100%; height: 100%; }
+.ch-torso { position: absolute; width: 85px; height: 48px; background: var(--chiguiro-color); border-radius: 30px 40px 20px 20px; bottom: 20px; left: 15px; }
+.ch-head { position: absolute; width: 45px; height: 40px; background: var(--chiguiro-color); border-radius: 20px 30px 20px 10px; bottom: 35px; left: 70px; z-index: 2; }
+.ch-ear { position: absolute; width: 12px; height: 10px; background: var(--chiguiro-snout); border-radius: 50%; top: 2px; } .ch-ear.left { left: 10px; } .ch-ear.right { right: 15px; }
+.ch-eye { position: absolute; width: 5px; height: 5px; background: #000; border-radius: 50%; top: 15px; } .ch-eye.left { left: 20px; } .ch-eye.right { right: 35px; }
+.ch-snout { position: absolute; width: 20px; height: 18px; background: var(--chiguiro-color); border-radius: 5px 15px 10px 5px; bottom: 5px; right: -10px; }
+.ch-nose { position: absolute; width: 6px; height: 6px; background: #3a2211; border-radius: 50%; top: 2px; right: 2px; }
+.ch-leg { position: absolute; width: 12px; height: 22px; background: var(--chiguiro-snout); border-radius: 8px; bottom: 2px; transform-origin: top center; }
+.ch-leg.front-leg { z-index: 3; } .ch-leg.back-leg { z-index: 1; filter: brightness(0.6); }
+.ch-leg.front-leg.left-leg { left: 25px; } .ch-leg.front-leg.right-leg { left: 75px; } .ch-leg.back-leg.left-leg { left: 35px; } .ch-leg.back-leg.right-leg { left: 85px; }
+
+/* 3. COPETÓN */
+.copeton-body { position: relative; width: 100%; height: 100%; transform: scale(0.6) translateY(20px); }
+.co-torso { position: absolute; width: 50px; height: 40px; background: var(--copeton-body); border-radius: 50% 50% 40% 40%; bottom: 30px; left: 30px; z-index: 2; }
+.co-tail { position: absolute; width: 40px; height: 15px; background: #4a4a4a; border-radius: 5px; bottom: 40px; left: 5px; transform: rotate(-15deg); }
+.co-head { position: absolute; width: 35px; height: 35px; background: var(--copeton-body); border-radius: 50%; bottom: 50px; left: 60px; z-index: 3; }
+.co-crest { position: absolute; width: 20px; height: 15px; background: repeating-linear-gradient(90deg, #6b6b6b, #6b6b6b 4px, var(--copeton-crest) 4px, var(--copeton-crest) 8px); border-radius: 10px 10px 0 0; top: -10px; left: 10px; transform: rotate(15deg); }
+.co-collar { position: absolute; width: 25px; height: 15px; background: var(--copeton-collar); border-radius: 50%; bottom: -5px; left: 0; }
+.co-eye { position: absolute; width: 5px; height: 5px; background: #000; border-radius: 50%; top: 12px; left: 20px; }
+.co-beak { position: absolute; width: 12px; height: 8px; background: #d4a373; border-radius: 0 5px 5px 0; top: 15px; right: -8px; }
+.co-wing { position: absolute; width: 35px; height: 25px; background: #6b5c50; border-radius: 50% 50% 50% 10%; bottom: 35px; left: 35px; z-index: 4; }
+.co-leg { position: absolute; width: 4px; height: 15px; background: #d4a373; bottom: 15px; transform-origin: top center; }
+.co-leg.front-leg { left: 45px; z-index: 1; } .co-leg.back-leg { left: 60px; z-index: 1; }
+
+/* 4. BALLENA JOROBADA */
+.whale-body { position: relative; width: 100%; height: 100%; transform: scale(1.4) translateY(10px); }
+.wh-torso { position: absolute; width: 100px; height: 45px; background: var(--whale-body); border-radius: 50% 40% 40% 50%; bottom: 20px; left: 15px; z-index: 2; overflow: hidden;}
+.wh-stripes { position: absolute; width: 100%; height: 15px; background: repeating-linear-gradient(0deg, var(--whale-belly), var(--whale-belly) 2px, #c0c6cc 2px, #c0c6cc 4px); bottom: 0; left: 0; border-radius: 0 0 40% 50%; }
+.wh-head { position: absolute; width: 45px; height: 40px; background: var(--whale-body); border-radius: 20% 50% 30% 10%; bottom: 20px; left: 85px; z-index: 3; }
+.wh-head::after { content: ''; position: absolute; width: 45px; height: 10px; background: var(--whale-belly); bottom: 0; left: 0; border-radius: 0 0 30% 10%; }
+.wh-eye { position: absolute; width: 4px; height: 4px; background: #000; border-radius: 50%; top: 18px; right: 15px; }
+.wh-mouth { position: absolute; width: 20px; height: 2px; background: #111; bottom: 10px; right: 5px; transform: rotate(-5deg); }
+.wh-tail-fin { position: absolute; width: 30px; height: 25px; background: var(--whale-body); clip-path: polygon(100% 50%, 0 0, 20% 50%, 0 100%); bottom: 30px; left: -10px; z-index: 1; transform: rotate(-10deg); }
+.wh-flipper { position: absolute; width: 35px; height: 12px; background: var(--whale-body); border-radius: 50% 50% 50% 10%; transform-origin: top left; }
+.wh-flipper.back { bottom: 25px; left: 50px; z-index: 1; filter: brightness(0.7); transform: rotate(45deg); }
+.wh-flipper.front { bottom: 20px; left: 65px; z-index: 4; transform: rotate(30deg); }
+
+/* Animaciones Globales */
+.character.walking .front-leg.left-leg, .character.walking .ch-leg.front-leg.left-leg { animation: walk 0.4s infinite alternate; }
+.character.walking .front-leg.right-leg, .character.walking .ch-leg.front-leg.right-leg { animation: walk 0.4s infinite alternate-reverse; }
+.character.walking .back-leg.left-leg, .character.walking .ch-leg.back-leg.left-leg { animation: walk 0.4s infinite alternate-reverse; }
+.character.walking .back-leg.right-leg, .character.walking .ch-leg.back-leg.right-leg { animation: walk 0.4s infinite alternate; }
+.character.walking .co-leg.front-leg { animation: walk 0.2s infinite alternate; }
+.character.walking .co-leg.back-leg { animation: walk 0.2s infinite alternate-reverse; }
+.character.walking .torso, .character.walking .ch-torso, .character.walking .co-torso { animation: bounce 0.2s infinite alternate; }
+.character.walking .head, .character.walking .ch-head, .character.walking .co-head { animation: bounceHead 0.2s infinite alternate; }
+.character.walking .co-wing { animation: flap 0.15s infinite alternate; }
+.character.walking .wh-flipper.front { animation: swimFlipper 0.8s infinite alternate; }
+.character.walking .wh-tail-fin { animation: swimTail 0.8s infinite alternate; }
+.character.walking .whale-body { animation: swimBody 1.5s infinite alternate ease-in-out; }
+
+@keyframes walk { 0% { transform: rotate(-20deg); } 100% { transform: rotate(20deg); } }
+@keyframes bounce { 0% { transform: translateY(0); } 100% { transform: translateY(2px); } }
+@keyframes bounceHead { 0% { transform: translateY(0); } 100% { transform: translateY(1px); } }
+@keyframes flap { 0% { transform: rotate(-10deg); } 100% { transform: rotate(20deg); } }
+@keyframes swimFlipper { 0% { transform: rotate(20deg); } 100% { transform: rotate(50deg); } }
+@keyframes swimTail { 0% { transform: rotate(-20deg); } 100% { transform: rotate(0deg); } }
+@keyframes swimBody { 0% { transform: scale(1.4) translateY(10px); } 100% { transform: scale(1.4) translateY(15px); } }
+
+#player.jumping .character .leg, #player.jumping .character .ch-leg { animation: none; transform: rotate(-10deg); }
+#player.jumping .character .co-wing { animation: flap 0.05s infinite alternate; }
+#player.jumping .character .whale-body { transform: scale(1.4) translateY(10px) rotate(-15deg); }
+
+/* --- FLORA Y FAUNA ENDÉMICA (DECORACIONES) --- */
+.decor { position: absolute; z-index: 4; }
+
+/* Frailejón (Páramo) */
+.frailejon { bottom: 25%; }
+.fr-stem { position: absolute; bottom: 0; width: 14px; background: #6a5e4c; border-radius: 5px 5px 0 0; }
+.fr-leaves { position: absolute; background: #8e9e7e; border-radius: 50%; }
+
+/* Palma de Moriche (Llanos) */
+.palma-moriche { bottom: 25%; }
+.mo-trunk { position: absolute; bottom: 0; width: 12px; background: #8c7355; border-radius: 5px; }
+.mo-leaves { position: absolute; width: 70px; height: 50px; background: radial-gradient(circle at bottom, #8ea346, #6b8226); border-radius: 50% 50% 0 0; left: -30px; clip-path: polygon(50% 100%, 0 0, 20% 0, 50% 30%, 80% 0, 100% 0); }
+
+/* Palma de Cera (Sabana) */
+.palma-cera { bottom: 25%; }
+.ce-trunk { position: absolute; bottom: 0; width: 8px; background: #d6cfc5; border-radius: 5px; }
+.ce-leaves { position: absolute; width: 50px; height: 30px; background: #476b35; border-radius: 50%; left: -20px; }
+
+/* Manglar (Pacífico) */
+.manglar { bottom: 20%; }
+.ma-roots { position: absolute; bottom: 0; width: 60px; height: 30px; background: repeating-linear-gradient(45deg, transparent, transparent 5px, #4a3424 5px, #4a3424 8px); }
+.ma-leaves { position: absolute; bottom: 25px; width: 80px; height: 60px; background: #2f5934; border-radius: 40% 60% 50% 50%; left: -10px; }
+
+/* Fauna Voladora */
+.fauna-fly { top: 20%; animation: flyAnim 10s linear infinite; opacity: 0.7; }
+.condor { width: 30px; height: 10px; background: #111; clip-path: polygon(50% 100%, 0 0, 100% 0); }
+.corocora { width: 20px; height: 8px; background: #e63946; clip-path: polygon(50% 100%, 0 0, 100% 0); }
+.gaviota { width: 15px; height: 5px; background: #fff; clip-path: polygon(50% 100%, 0 0, 100% 0); }
+
+@keyframes flyAnim { 0% { transform: translateX(100vw) translateY(0); } 100% { transform: translateX(-50vw) translateY(50px); } }
+
+/* --- OBSTÁCULOS --- */
+.obstacle { position: absolute; z-index: 6; }
+/* Frailejón Gigante (Páramo) */
+.obs-frailejon { width: 60px; height: 120px; bottom: 25%; background: linear-gradient(to top, #4a3c2b 40%, #7d8f6d 40%); border-radius: 10px 10px 40% 40%; }
+/* Tronco Caído (Llanos) */
+.obs-tronco { width: 100px; height: 40px; bottom: 25%; background: repeating-linear-gradient(90deg, #6b4728, #6b4728 10px, #4a301b 10px, #4a301b 12px); border-radius: 20px; }
+/* Nube Tormentosa (Sabana) - Flota en el aire */
+.obs-nube { width: 120px; height: 60px; background: #4a5a6a; border-radius: 50px; opacity: 0.9; box-shadow: 0 10px 10px rgba(0,0,0,0.3); }
+.obs-nube::after { content: '⚡'; position: absolute; bottom: -20px; left: 40%; font-size: 20px; animation: flash 1s infinite; }
+@keyframes flash { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+/* Red Marina (Pacífico) */
+.obs-red { width: 80px; height: 150px; background: repeating-linear-gradient(45deg, transparent, transparent 10px, #b0bec5 10px, #b0bec5 12px), repeating-linear-gradient(-45deg, transparent, transparent 10px, #b0bec5 10px, #b0bec5 12px); border: 4px solid #78909c; opacity: 0.8; }
+
+
+/* --- FRESAS --- */
+.fresa { position: absolute; width: 20px; height: 25px; z-index: 5; animation: floatBerry 2s infinite alternate; }
+.fresa .sb-top { position: absolute; top: -5px; left: 2px; width: 16px; height: 10px; background: #4caf50; border-radius: 50% 50% 0 0; clip-path: polygon(50% 100%, 0 0, 30% 20%, 50% 0, 70% 20%, 100% 0); z-index: 2; }
+.fresa .sb-body { position: absolute; bottom: 0; left: 0; width: 20px; height: 22px; background: radial-gradient(circle at 30% 30%, #ff6b6b, #e63946); border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%; box-shadow: 0 2px 5px rgba(230, 57, 70, 0.4); }
+.fresa .sb-body::before { content: ''; position: absolute; width: 2px; height: 2px; background: #ffd166; border-radius: 50%; box-shadow: 6px 2px 0 #ffd166, 12px 6px 0 #ffd166, 4px 10px 0 #ffd166, 10px 14px 0 #ffd166, 8px 8px 0 #ffd166; top: 5px; left: 3px; }
+@keyframes floatBerry { 0% { transform: translateY(0); } 100% { transform: translateY(-8px); } }
+.fresa.collected { animation: collectBerry 0.3s forwards; }
+@keyframes collectBerry { to { transform: translateY(-50px) scale(1.5); opacity: 0; } }
+
+/* --- UI DE JUEGO --- */
+#ui-layer { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 150; display: none; }
+#game-container.active #ui-layer { display: block; }
+.top-bar { position: absolute; top: 20px; left: 20px; right: 20px; display: flex; justify-content: space-between; align-items: flex-start; }
+#character-select { pointer-events: auto; display: flex; gap: 10px; }
+.char-btn { padding: 8px 15px; background: rgba(255,255,255,0.7); color: #4a3f35; border: 2px solid transparent; border-radius: 20px; font-size: 1.5rem; }
+.char-btn.hidden { display: none; }
+.char-btn.active { background: #fff; border-color: #ff7e67; transform: scale(1.1); }
+
+#strawberry-counter { background: rgba(255, 255, 255, 0.8); padding: 10px 20px; border-radius: 30px; display: flex; align-items: center; gap: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); font-size: 1.5rem; font-weight: 700; color: #e63946; }
+.ui-strawberry { position: relative; width: 20px; height: 25px; transform: scale(1.2); }
+.ui-strawberry .sb-top { position: absolute; top: -5px; left: 2px; width: 16px; height: 10px; background: #4caf50; border-radius: 50% 50% 0 0; clip-path: polygon(50% 100%, 0 0, 30% 20%, 50% 0, 70% 20%, 100% 0); z-index: 2; }
+.ui-strawberry .sb-body { position: absolute; bottom: 0; left: 0; width: 20px; height: 22px; background: radial-gradient(circle at 30% 30%, #ff6b6b, #e63946); border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%; }
+
+#notification-banner { position: absolute; top: 80px; left: 50%; transform: translateX(-50%); background: rgba(255, 255, 255, 0.95); padding: 15px 30px; border-radius: 30px; border: 3px solid #ffcf9e; box-shadow: 0 10px 20px rgba(0,0,0,0.2); font-weight: 700; color: #4a3f35; font-size: 1.2rem; opacity: 1; transition: opacity 0.5s; text-align: center;}
+#notification-banner.hidden { opacity: 0; pointer-events: none; }
+.eco-text { color: #00838f; }
+
+#mobile-controls { position: absolute; bottom: 20px; left: 0; width: 100%; display: flex; justify-content: space-between; padding: 0 30px; pointer-events: none; z-index: 200;}
+#mobile-controls button { pointer-events: auto; width: 60px; height: 60px; border-radius: 50%; background: rgba(255, 255, 255, 0.5); color: #333; font-size: 1.5rem; backdrop-filter: blur(5px); border: 2px solid rgba(255, 255, 255, 0.8); padding: 0; margin: 5px; box-shadow: none; }
+#mobile-controls button:active { background: rgba(255, 255, 255, 0.8); transform: scale(0.95); }
+.d-pad { display: flex; gap: 10px; }
+
+@media (min-width: 800px) { #mobile-controls { display: none; } }
+.particle { position: absolute; background: #fff; border-radius: 50%; pointer-events: none; z-index: 50; }
+
+/* --- PALABRAS ROMÁNTICAS --- */
+.romantic-word {
+    position: absolute;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 0 15px rgba(255,255,255,0.6), 2px 2px 5px rgba(0,0,0,0.5);
+    z-index: 10;
+    animation: floatWord 3s ease-in-out infinite alternate;
+    white-space: nowrap;
+    pointer-events: none;
+}
+.romantic-word.final {
+    font-size: 3.5rem;
+    color: #ffd166;
+    text-shadow: 0 0 20px rgba(255, 209, 102, 0.8), 3px 3px 6px rgba(0,0,0,0.6);
+}
+@keyframes floatWord {
+    from { transform: translateY(0) rotate(-2deg); }
+    to { transform: translateY(-20px) rotate(2deg); }
+}
